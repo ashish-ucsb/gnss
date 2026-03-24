@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Geist', system-ui, sans-serif;
+    font-size: 16px;
+  }
+  code, .mono { font-family: 'Geist Mono', monospace; }
+}
+
+@media (min-width: 1024px) {
+  html, body { height: 100%; overflow: hidden; }
+}
+
+.status-live  { background: #16a34a; box-shadow: 0 0 0 2px #dcfce7; animation: pulse-dot 2s ease-in-out infinite; }
+.status-warn  { background: #d97706; box-shadow: 0 0 0 2px #fef3c7; }
+.status-alert { background: #dc2626; box-shadow: 0 0 0 2px #fee2e2; animation: pulse-dot 0.8s ease-in-out infinite; }
+.dark .status-live  { box-shadow: 0 0 0 2px #14532d; }
+.dark .status-warn  { box-shadow: 0 0 0 2px #451a03; }
+.dark .status-alert { box-shadow: 0 0 0 2px #450a0a; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes slide-in  { from { transform: translateY(6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.animate-slide-in { animation: slide-in 0.2s ease-out; }
